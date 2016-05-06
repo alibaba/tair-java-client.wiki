@@ -1,11 +1,10 @@
 Tair用户指南<br>
-本文档介绍了Tair客户端的工作原理，以及Java和c++客户端的使用方法和接口介绍。<br>
+本文档介绍了Tair客户端的工作原理，以及Java客户端的使用方法和接口介绍。<br>
 工作原理<br>
 Tair是一个分布式的key/value存储系统，数据往往存储在多个数据节点上。客户端需要决定数据存储的具体节点，然后才能完成具体的操作。<br>
 Tair的客户端通过和configserver交互获取这部分信息。configserver会维护一张表，这张表包含hash值与存储其对应数据的节点的对照关系。客户端在启动时，需要先和configserver通信，获取这张对照表。<br>
 在获取到对照表后，客户端便可以开始提供服务。客户端会根据请求的key的hash值，查找对照表中负责该数据的数据节点，然后通过和数据节点通信完成用户的请求。<br>
 支持的客户端<br>
-Tair当前支持Java http://baike.corp.taobao.com/index.php/GetClient和c++语言的客户端。<br>
 java客户端使用指南<br>
 java版本兼容性<br>
 Tair的java客户端需要JDK 1.5或与其兼容的环境。我们使用Sun公司的JDK 1.5在 Linux和Windows上测试过。<br>
@@ -35,7 +34,6 @@ tairManager.setGroupName("GROUP_NAME");<br>
 // 初始化客户端<br>
 tairManager.init();<br>
 如果你的系统使用spring，那么可以使用类似下面的bean配置：<br>
-'
 <bean id="tairManager" class="com.taobao.tair.impl.DefaultTairManager" init-method="init"><br>
         <property name="configServerList"><br>
                 <list><br>
@@ -47,7 +45,7 @@ tairManager.init();<br>
                 <value>GROUP_NAME</value><br>
         </property><br>
 </bean><br>
-'
+<br>
 接口介绍<br>
 预备知识<br>
 由于Tair中的value除了用户的数据外，好包括version等元信息。所以返回的用户数据将和元数据一起封装在DataEntry对象中。<br>
