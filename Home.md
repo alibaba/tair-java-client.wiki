@@ -84,13 +84,13 @@ if (rc.isSuccess()) {<br>
 } else {<br>
     // 其他失败的处理代码<br>
 }<br>
-<br>
 // version应该从get返回的DataEntry对象中获取<br>
 // 出给使用0强制更新，否则不推荐随意指定版本<br>
 rc = tairManager.put(namespace, key, value, version);<br>
 <br>
 // 使用全参数版本的put<br>
 rc = tairManager.put(namespace, key, value, version, expireTime);<br>
+<br>
 delete接口<br>
 delete接口用于删除有namespac和key指定的value。如果请求删除的key不存在，tair也将返回成功。<br>
 示例：<br>
