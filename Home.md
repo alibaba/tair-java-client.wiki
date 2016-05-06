@@ -35,6 +35,7 @@ tairManager.setGroupName("GROUP_NAME");<br>
 // 初始化客户端<br>
 tairManager.init();<br>
 如果你的系统使用spring，那么可以使用类似下面的bean配置：<br>
+'
 <bean id="tairManager" class="com.taobao.tair.impl.DefaultTairManager" init-method="init"><br>
         <property name="configServerList"><br>
                 <list><br>
@@ -46,6 +47,7 @@ tairManager.init();<br>
                 <value>GROUP_NAME</value><br>
         </property><br>
 </bean><br>
+'
 接口介绍<br>
 预备知识<br>
 由于Tair中的value除了用户的数据外，好包括version等元信息。所以返回的用户数据将和元数据一起封装在DataEntry对象中。<br>
@@ -58,17 +60,17 @@ get接口用于获取单个数据，要获取的数据由namespace和key指定�
 当数据不存在时，返回成功，ResultCode为ResultCode.DATANOTEXSITS，value为null。<br>
 示例：<br>
 `
-Result<DataEntry> result = tairManager.get(namespace, key);
-if (result.isSuccess()) {
-    DataEntry entry = result.getValue();
-    if(entry != null) {
-        // 数据存在
-    } else {
-        // 数据不存在
-    }
-} else {
-    // 异常处理
-}
+Result<DataEntry> result = tairManager.get(namespace, key);<br>
+if (result.isSuccess()) {<br>
+    DataEntry entry = result.getValue();<br>
+    if(entry != null) {<br>
+        // 数据存在<br>
+    } else {<br>
+        // 数据不存在<br>
+    }<br>
+} else {<br>
+    // 异常处理<br>
+}<br>
 `
 <br>
 put接口<br>
@@ -78,32 +80,31 @@ ResultCode put(int namespace, Serializable key, Serializable value, int version)
 ResultCode put(int namespace, Serializable key, Serializable value, int version, int expireTime);<br>
 示例：<br>
 `
-ResultCode rc = tairManager.put(namespace, key, value);
-if (rc.isSuccess()) {
-    // put成功
-} else if (ResultCode.VERERROR.equals(rc) {
-    // 版本错误的处理代码
-} else {
-    // 其他失败的处理代码
-}
-
-// version应该从get返回的DataEntry对象中获取
-// 出给使用0强制更新，否则不推荐随意指定版本
-rc = tairManager.put(namespace, key, value, version);
-
-// 使用全参数版本的put
-rc = tairManager.put(namespace, key, value, version, expireTime);
+ResultCode rc = tairManager.put(namespace, key, value);<br>
+if (rc.isSuccess()) {<br>
+    // put成功<br>
+} else if (ResultCode.VERERROR.equals(rc) {<br>
+    // 版本错误的处理代码<br>
+} else {<br>
+    // 其他失败的处理代码<br>
+}<br>
+<br>
+// version应该从get返回的DataEntry对象中获取<br>
+// 出给使用0强制更新，否则不推荐随意指定版本<br>
+rc = tairManager.put(namespace, key, value, version);<br>
+<br>
+// 使用全参数版本的put<br>
+rc = tairManager.put(namespace, key, value, version, expireTime);<br>
 `
 delete接口<br>
 delete接口用于删除有namespac和key指定的value。如果请求删除的key不存在，tair也将返回成功。<br>
 示例：<br>
 // 使用删除接口<br>
 `
-ResultCode rc = tairManager.delete(namespace, key);
-if (rc.isSuccess()) {
-    // 删除成功
-} else {
-    // 删除失败
-}
+ResultCode rc = tairManager.delete(namespace, key);<br>
+if (rc.isSuccess()) {<br>
+    // 删除成功<br>
+} else {<br>
+    // 删除失败<br>
+}<br>
 `
-
