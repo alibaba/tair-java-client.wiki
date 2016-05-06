@@ -35,7 +35,6 @@ tairManager.setGroupName("GROUP_NAME");<br>
 // 初始化客户端<br>
 tairManager.init();<br>
 如果你的系统使用spring，那么可以使用类似下面的bean配置：
-> > 
 * <bean id="tairManager" class="com.taobao.tair.impl.DefaultTairManager" init-method="init">
 *         <property name="configServerList">
 *                 <list>
