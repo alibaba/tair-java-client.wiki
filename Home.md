@@ -5,6 +5,7 @@ Tair是一个分布式的key/value存储系统，数据往往存储在多个数�
 Tair的客户端通过和configserver交互获取这部分信息。configserver会维护一张表，这张表包含hash值与存储其对应数据的节点的对照关系。客户端在启动时，需要先和configserver通信，获取这张对照表。<br>
 在获取到对照表后，客户端便可以开始提供服务。客户端会根据请求的key的hash值，查找对照表中负责该数据的数据节点，然后通过和数据节点通信完成用户的请求。<br>
 支持的客户端<br>
+<br>
 java客户端使用指南<br>
 java版本兼容性<br>
 Tair的java客户端需要JDK 1.5或与其兼容的环境。我们使用Sun公司的JDK 1.5在 Linux和Windows上测试过。<br>
