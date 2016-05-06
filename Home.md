@@ -40,6 +40,7 @@ tairManager.init();<br>
 由于Tair中的value除了用户的数据外，好包括version等元信息。所以返回的用户数据将和元数据一起封装在DataEntry对象中。<br>
 Tair客户端的所有接口都不抛出异常，操作的结果状态使用ResultCode表示。如果接口会返回数据，则返回的数据和ResultCode一起封装在Result中。<br>
 Result和ResultCode都包含有isSuccess方法，如果该方法返回true，则表示请求成功（当get的数据不存在时，该方法也返回 true）。<br>
+<br>
 基本接口<br>
 get接口<br>
 get接口用于获取单个数据，要获取的数据由namespace和key指定。<br>
@@ -75,7 +76,6 @@ if (rc.isSuccess()) {<br>
 // version应该从get返回的DataEntry对象中获取<br>
 // 出给使用0强制更新，否则不推荐随意指定版本<br>
 rc = tairManager.put(namespace, key, value, version);<br>
-<br>
 // 使用全参数版本的put<br>
 rc = tairManager.put(namespace, key, value, version, expireTime);<br>
 <br>
