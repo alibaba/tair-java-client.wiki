@@ -34,18 +34,18 @@ tairManager.setConfigServerList(confServers);<br>
 tairManager.setGroupName("GROUP_NAME");<br>
 // 初始化客户端<br>
 tairManager.init();<br>
-如果你的系统使用spring，那么可以使用类似下面的bean配置：<br>
-<bean id="tairManager" class="com.taobao.tair.impl.DefaultTairManager" init-method="init"><br>
-        <property name="configServerList"><br>
-                <list><br>
-                        <value>CONFIG_SERVER_ADDREEE:PORT</value><br>
-                        <value>CONFIG_SERVER_ADDREEE_2:PORT</value> <!-- 可选 --><br>
-                </list><br>
-        </property><br>
-        <property name="groupName"><br>
-                <value>GROUP_NAME</value><br>
-        </property><br>
-</bean><br>
+如果你的系统使用spring，那么可以使用类似下面的bean配置：
+* <bean id="tairManager" class="com.taobao.tair.impl.DefaultTairManager" init-method="init">
+*         <property name="configServerList">
+*                 <list>
+*                         <value>CONFIG_SERVER_ADDREEE:PORT</value><br>
+*                         <value>CONFIG_SERVER_ADDREEE_2:PORT</value> <!-- 可选 -->
+*                 </list>
+*         </property>
+*         <property name="groupName">
+*                 <value>GROUP_NAME</value>
+*         </property>
+* </bean>
 <br>
 接口介绍<br>
 预备知识<br>
@@ -58,7 +58,6 @@ get接口用于获取单个数据，要获取的数据由namespace和key指定�
 当数据存在时，返回成功，数据存放在DataEntry对象中；<br>
 当数据不存在时，返回成功，ResultCode为ResultCode.DATANOTEXSITS，value为null。<br>
 示例：<br>
-`
 Result<DataEntry> result = tairManager.get(namespace, key);<br>
 if (result.isSuccess()) {<br>
     DataEntry entry = result.getValue();<br>
@@ -70,7 +69,6 @@ if (result.isSuccess()) {<br>
 } else {<br>
     // 异常处理<br>
 }<br>
-`
 <br>
 put接口<br>
 put接口有3个签名，分别为：<br>
@@ -78,7 +76,6 @@ ResultCode put(int namespace, Serializable key, Serializable value); // version�
 ResultCode put(int namespace, Serializable key, Serializable value, int version); // expireTime为0，即不失效<br>
 ResultCode put(int namespace, Serializable key, Serializable value, int version, int expireTime);<br>
 示例：<br>
-`
 ResultCode rc = tairManager.put(namespace, key, value);<br>
 if (rc.isSuccess()) {<br>
     // put成功<br>
@@ -94,16 +91,13 @@ rc = tairManager.put(namespace, key, value, version);<br>
 <br>
 // 使用全参数版本的put<br>
 rc = tairManager.put(namespace, key, value, version, expireTime);<br>
-`
 delete接口<br>
 delete接口用于删除有namespac和key指定的value。如果请求删除的key不存在，tair也将返回成功。<br>
 示例：<br>
 // 使用删除接口<br>
-`
 ResultCode rc = tairManager.delete(namespace, key);<br>
 if (rc.isSuccess()) {<br>
     // 删除成功<br>
 } else {<br>
     // 删除失败<br>
 }<br>
-`
