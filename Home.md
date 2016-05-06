@@ -34,18 +34,6 @@ tairManager.setConfigServerList(confServers);<br>
 tairManager.setGroupName("GROUP_NAME");<br>
 // 初始化客户端<br>
 tairManager.init();<br>
-如果你的系统使用spring，那么可以使用类似下面的bean配置：
-* <bean id="tairManager" class="com.taobao.tair.impl.DefaultTairManager" init-method="init">
-*         <property name="configServerList">
-*                 <list>
-*                         <value>CONFIG_SERVER_ADDREEE:PORT</value><br>
-*                         <value>CONFIG_SERVER_ADDREEE_2:PORT</value> <!-- 可选 -->
-*                 </list>
-*         </property>
-*         <property name="groupName">
-*                 <value>GROUP_NAME</value>
-*         </property>
-* </bean>
 <br>
 接口介绍<br>
 预备知识<br>
